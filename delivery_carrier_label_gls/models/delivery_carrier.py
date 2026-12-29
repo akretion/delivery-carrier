@@ -130,13 +130,14 @@ class DeliveryCarrier(models.Model):
     def gls_get_tracking_link(self, pickings):
         links = []
         for picking in pickings:
-            for link in picking.package_ids.parcel_tracking:
+            packages = picking.move_line_ids.result_package_id
+            for link in packages.parcel_tracking:
                 if link:
                     links.append(self.gls_tracking_url(link))
         return links
 
     def gls_cancel_shipment(self, pickings):
-        if pickings.package_ids.report_id:
+        if pickings.move_line_ids.result_package_id.report_id:
             msg = _("Packages cannot be canceled after the End of Day report.")
             raise ValidationError(msg)
         for picking in pickings:

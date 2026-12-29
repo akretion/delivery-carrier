@@ -37,7 +37,12 @@ class TestGLS(TransactionCase):
         super().setUpClass()
         cls.company = cls.env.user.company_id
 
-        vals_product = {"name": "product", "type": "product", "weight": 0.5}
+        vals_product = {
+            "name": "product",
+            "type": "consu",
+            "is_storable": True,
+            "weight": 0.5,
+        }
         cls.product = cls.env["product.product"].create(vals_product)
         vals_partner = {
             "name": "partner",
@@ -108,7 +113,7 @@ def mock_gls_client(mock_client=None):
         yield mocked, mock_client
 
 
-class MockGlsClient(object):
+class MockGlsClient:
     def __init__(self):
         self.report_counter = 0
 

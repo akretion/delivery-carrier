@@ -43,12 +43,12 @@ class DeliveryReportGls(models.TransientModel):
         action_xmlid = "delivery_carrier_label_gls.delivery_report_gls_act_window"
         window_action = self.env.ref(action_xmlid).read()[0]
         window_action["target"] = "current"
-        window_action["view_mode"] = "form" if len(reports) == 1 else "tree"
+        window_action["view_mode"] = "form" if len(reports) == 1 else "list"
         if len(reports) == 1:
             window_action["res_id"] = reports.id
             window_action["views"] = [(False, "form")]
         else:
-            window_action["views"] = [(False, "tree"), (False, "form")]
+            window_action["views"] = [(False, "list"), (False, "form")]
             window_action["domain"] = [("id", "in", reports.ids)]
         return window_action
 

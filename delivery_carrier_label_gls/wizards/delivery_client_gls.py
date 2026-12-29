@@ -84,7 +84,7 @@ class DeliveryClientGls(models.TransientModel):
         return response
 
     def cancel_parcel(self, parcel_tracking):
-        end_url = "shipments/cancel/%s" % parcel_tracking
+        end_url = f"shipments/cancel/{parcel_tracking}"
         response = self._post(end_url)
         if response["result"] not in ["CANCELLED", "CANCELLATION_PENDING"]:
             raise ValidationError(_("This package cannot be cancelled anymore."))
@@ -94,7 +94,7 @@ class DeliveryClientGls(models.TransientModel):
         return self._post("shipments/allowedservices", json=payload)
 
     def getParcelShopsByCountryCode(self, country_code):
-        return self._get("parcelshop/country/%s" % country_code)
+        return self._get(f"parcelshop/country/{country_code}")
 
     def _get(self, url_endpoint, **kwargs):
         return self._request(requests.get, url_endpoint, **kwargs)
@@ -105,10 +105,10 @@ class DeliveryClientGls(models.TransientModel):
     def _request(self, verb, url_endpoint, **kwargs):
         root_url, login, password = self._get_gls_connections_parameters()
         url = root_url + url_endpoint if url_endpoint else root_url
-        _logger.info("GLS request: %s" % kwargs)
+        _logger.info("GLS request: %s", kwargs)
         response = verb(url, auth=(login, password), headers=HEADERS, **kwargs)
         log = (response.status_code, response.headers, response.content)
-        _logger.info("GLS response:\ncode: %s\nheaders: %s\ncontent: %s" % log)
+        _logger.info("GLS response:\ncode: %s\nheaders: %s\ncontent: %s", *log)
         if not response.ok:
             error = _("GLS: cannot perform this operation. Original error: %s")
             msg = response.headers.get("message") or response.text

@@ -39,7 +39,7 @@ class TestGlsFlow(TestGLS):
         # given
         # pack_operation = picking.pack_operation_ids
         # pack_operation.qty_done = pack_operation.product_qty
-        picking.move_ids.write({"quantity_done": 5})
+        picking.move_ids.write({"quantity": 5})
         # when
         pack_action = picking.action_put_in_pack()
         pack_action_ctx = pack_action["context"]
@@ -65,7 +65,7 @@ class TestGlsFlow(TestGLS):
         # when
         with mock_gls_client():
             picking.button_validate()
-        package = picking.package_ids[0]
+        package = picking.move_line_ids.result_package_id[0]
         # then: following is true since we have only one package
         self.assertEqual(package.parcel_tracking, picking.carrier_tracking_ref)
         self.assertEqual(package.gls_package_ref, picking.gls_package_ref)
