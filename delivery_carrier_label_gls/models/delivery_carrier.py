@@ -147,3 +147,12 @@ class DeliveryCarrier(models.Model):
         # the client checks all parameters, so nothing needed here.
         self.ensure_one()
         return self.env["delivery.client.gls"].create({"carrier_id": self.id})
+
+    def gls_rate_shipment(self, order):
+        """Compute the shipping cost with the carrier price rules.
+
+        The GLS carrier is configured with price rules instead of the GLS
+        webservice rate; without this method core ``rate_shipment`` raises
+        because no ``gls_rate_shipment`` exists.
+        """
+        return self.base_on_rule_rate_shipment(order)
